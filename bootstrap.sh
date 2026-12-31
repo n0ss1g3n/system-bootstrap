@@ -296,10 +296,16 @@ connect_pangolin() {
     return
   fi
 
-  show_pangolin_credentials
+  # Déjà authentifié (relance du script, tunnel simplement arrêté) : pas de nouvelle connexion
+  # par le navigateur, il suffit de remonter le tunnel.
+  if pangolin auth status </dev/null >/dev/null 2>&1; then
+    log "Pangolin déjà authentifié, montage du tunnel"
+  else
+    show_pangolin_credentials
 
-  log "Connexion à Pangolin (serveur et identifiants affichés ci-dessus)"
-  pangolin login </dev/tty
+    log "Connexion à Pangolin (serveur et identifiants affichés ci-dessus)"
+    pangolin login </dev/tty
+  fi
   pangolin up </dev/tty
 
   local attempt

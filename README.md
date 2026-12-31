@@ -32,7 +32,7 @@ Le script reste compatible avec le bash 3.2 livré par macOS.
 | 1 | prérequis | Sous Linux, `apt update` et `apt upgrade` sans confirmation, puis `git`, `curl`, `ssh`, `jq` via apt ; sous macOS, outils en ligne de commande d'Xcode. Puis `gum` (listes de choix), binaire officiel à empreinte vérifiée, dans `~/.local/bin` |
 | 2 | Proton Pass | CLI via l'[installateur officiel](https://protonpass.github.io/pass-cli/get-started/installation/), puis `pass-cli login` ; sous Linux, session gardée dans le trousseau du bureau pour survivre au redémarrage |
 | 3 | Pangolin | CLI via l'[installateur officiel](https://docs.pangolin.net/manage/clients/platforms/cli) |
-| 4 | tunnel | affiche les identifiants Pangolin lus dans Proton Pass, puis `pangolin login` et `pangolin up`, attend que la forge réponde |
+| 4 | tunnel | si Pangolin n'est pas encore authentifié, affiche ses identifiants lus dans Proton Pass puis `pangolin login` ; dans tous les cas `pangolin up`, puis attend que la forge réponde |
 | 5 | clé SSH | lance l'agent SSH de Proton Pass et le déclare pour la forge dans `~/.ssh/config` |
 | 6 | relais | clone le repo `home` depuis la forge (ou le met à jour) et lance son `install.sh`, qui propose une liste à cocher des éléments propres à la plateforme (Linux ou macOS) |
 
