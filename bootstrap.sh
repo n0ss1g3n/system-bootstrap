@@ -400,7 +400,8 @@ run_home_install() {
 
   log "Lancement de l'installation complète (home/install.sh)"
   cd "$home_repo"
-  exec ./install.sh </dev/tty
+  # Les options reçues (-y, --yes) sont transmises telles quelles
+  exec ./install.sh "$@" </dev/tty
 }
 
 install_prerequisites
@@ -413,4 +414,4 @@ install_pangolin
 connect_pangolin
 setup_ssh_agent
 check_forge_access
-run_home_install
+run_home_install "$@"

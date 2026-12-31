@@ -25,6 +25,9 @@ bash <(curl -fsSL https://raw.githubusercontent.com/n0ss1g3n/system-bootstrap/ma
 
 Le script reste compatible avec le bash 3.2 livré par macOS.
 
+Ajouter `-y` (ou `--yes`) à la fin de la commande pour que l'installation complète ne pose
+aucune question et retienne les choix par défaut, ou ceux de la dernière installation.
+
 ## Ce que fait le script
 
 | # | étape | détail |
